@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hádej číslo</title>
+</head>
+<body>
+
+<h1>Hádej číslo (1–10)</h1>
+
+<input type="number" id="tip">
+<button onclick="zkusit()">Tipni si</button>
+
+<p id="vysledek"></p>
+
+<script>
+let cislo = Math.floor(Math.random() * 10) + 1;
+let pokusy = 0;
+
+function zkusit() {
+    let tip = document.getElementById("tip").value;
+    pokusy++;
+
+    if (tip < cislo) {
+        document.getElementById("vysledek").innerText = "Moc malé!";
+    } else if (tip > cislo) {
+        document.getElementById("vysledek").innerText = "Moc velké!";
+    } else {
+        document.getElementById("vysledek").innerText = "Správně! Pokusy: " + pokusy;
+    }
+}
+</script>
+
+</body>
+</html>
